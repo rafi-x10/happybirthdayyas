@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Buat Kamu 💌</title>
+    <style>
+        :root {
+            --bg-color: #ffe4e1; 
+            --grid-color: rgba(255, 255, 255, 0.6);
+            --brown-border: #8b4513;
+            --header-yellow: #fbc28b;
+            --btn-blue: #8eb9ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(var(--grid-color) 2px, transparent 2px),
+                linear-gradient(90deg, var(--grid-color) 2px, transparent 2px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Dekorasi --- */
+        .decor { position: absolute; pointer-events: none; z-index: 1; }
+        .float-decor { animation: floatDecor 2s infinite alternate ease-in-out; }
+        @keyframes floatDecor { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+
+        /* --- Konten Surat --- */
+        .container { text-align: center; z-index: 2; padding: 20px; width: 100%; }
+        .bubble {
+            background: white; border: 3px solid var(--brown-border);
+            padding: 10px 20px; border-radius: 15px;
+            position: relative; display: inline-block;
+            margin-bottom: 25px; font-weight: bold;
+            color: var(--brown-border); box-shadow: 4px 4px 0px rgba(139, 69, 19, 0.2);
+        }
+        .bubble::after {
+            content: ''; position: absolute; bottom: -15px; left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent; border-right: 10px solid transparent;
+            border-top: 15px solid var(--brown-border);
+        }
+
+        .envelope {
+            width: 100px; max-width: 120px; cursor: pointer;
+            filter: drop-shadow(5px 5px 0px rgba(0,0,0,0.1));
+            transform-origin: center bottom;
+            animation: floatShake 3s infinite ease-in-out;
+        }
+
+        @keyframes floatShake {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            20% { transform: translateY(-20px) rotate(0deg); }
+            30% { transform: translateY(-20px) rotate(-8deg); }
+            40% { transform: translateY(-20px) rotate(8deg); }
+            50% { transform: translateY(-20px) rotate(-6deg); }
+            60% { transform: translateY(-20px) rotate(6deg); }
+            70% { transform: translateY(-20px) rotate(0deg); }
+            90% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* --- Modal --- */
+        #modal-pesan {
+            display: none; position: fixed; z-index: 10;
+            width: 85%; max-width: 400px;
+            background: white; border: 3px solid var(--brown-border);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            background: var(--header-yellow); padding: 8px;
+            border-bottom: 3px solid var(--brown-border);
+            display: flex; justify-content: flex-end;
+        }
+        .close-btn {
+            width: 25px; height: 25px; background: white; 
+            border: 2px solid var(--brown-border); border-radius: 5px; 
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; font-weight: bold; color: var(--brown-border);
+        }
+        .modal-body { padding: 25px 15px; text-align: center; }
+        .bubu-img { width: 100px; margin-bottom: 15px; }
+        .pesan-teks {
+            color: var(--brown-border); font-weight: bold;
+            margin-bottom: 20px; font-size: 1rem; line-height: 1.4;
+        }
+        .ok-btn {
+            background: var(--btn-blue); color: white;
+            border: 3px solid var(--brown-border); padding: 8px 25px;
+            border-radius: 10px; font-weight: bold; cursor: pointer;
+            box-shadow: 3px 3px 0px var(--brown-border);
+        }
+
+        /* Video disembunyikan tapi tetap diizinkan play */
+        #player-container {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            top: -10px;
+            left: -10px;
+            opacity: 0;
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="player-container">
+        <div id="player"></div>
+    </div>
+
+    <div class="decor float-decor" style="top: 10%; left: 5%; font-size: 30px;">🌸</div>
+    <div class="decor float-decor" style="top: 5%; right: 10%; font-size: 35px;">😊</div>
+    <div class="decor float-decor" style="bottom: 10%; right: 5%; font-size: 30px;">💟</div>
+
+    <div id="main-content" class="container">
+        <div class="bubble">Hai, ada surat buat kamu nih</div>
+        <br>
+        <img src="https://dekatutorial.github.io/ct/mail.svg" class="envelope" alt="Surat" id="btn-amplop">
+    </div>
+
+    <div id="modal-pesan">
+        <div class="modal-header">
+            <div class="close-btn" onclick="location.reload()">X</div>
+        </div>
+        <div id="isi-modal" class="modal-body">
+            <img src="https://dekatutorial.github.io/v/stkr/Stiker%2016.gif" class="bubu-img">
+            <div class="pesan-teks">Bello Chagiyaaa YASTIKA DEVI APRILIA 👋🏼👋🏼👋🏼</div>
+            <button class="ok-btn" onclick="tahapKedua()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Load IFrame Player API secara asinkron
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'pVfo6JPYmFY', // ID VIDEO
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'pVfo6JPYmFY'
+                },
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // Player sudah siap, kita pasang event listener pada amplop
+            document.getElementById('btn-amplop').addEventListener('click', function() {
+                tampilPesan();
+            });
+        }
+
+        function tampilPesan() {
+            // Pastikan video diputar
+            if (player) {
+                player.playVideo();
+                player.setVolume(100); // Pastikan volume maksimal
+            }
+
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('modal-pesan').style.display = 'block';
+        }
+
+        function triggerFade() {
+            const wadah = document.getElementById('isi-modal');
+            wadah.classList.remove('fade-in');
+            void wadah.offsetWidth; 
+            wadah.classList.add('fade-in');
+        }
+
+        function gantiKonten(img, teks, nextFunc) {
+            triggerFade();
+            document.getElementById('isi-modal').innerHTML = `
+                <img src="${img}" class="bubu-img">
+                <div class="pesan-teks">${teks}</div>
+                <button class="ok-btn" onclick="${nextFunc}">OK</button>
+            `;
+            // Re-trigger playVideo pada setiap klik OK untuk memastikan audio tidak mati
+            if(player) player.playVideo();
+        }
+
+        function tahapKedua() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%2018.gif", "Coba tebak deh siapa yang hari ini ulang taun?", "tahapKetiga()"); }
+        function tahapKetiga() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%202.gif", "Yeahh betul kamu chagiyaaa 🌸", "tahapKeempat()"); }
+        function tahapKeempat() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%2047.gif", "Happy birthday, sayang. Keep being the main character in your own life 🫶", "tahapKelima()"); }
+        function tahapKelima() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%2015.gif", "Sehat Selalu 🫶", "tahapKeenam()"); }
+        function tahapKeenam() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%2036.gif", "Relax bukan ga ngasih kado tapi nyangkut di DC Cakung WKWKWK", "tahapKetujuh()"); }
+        function tahapKetujuh() { gantiKonten("https://dekatutorial.github.io/v/stkr/Stiker%2042.gif", " ", "tahapFinal()"); }
+
+        function tahapFinal() {
+            const nomorWa = "6285779119268";
+            const pesan = encodeURIComponent("Sayanggg! Aku udah lihat websitenya, makasih ya! ❤️, nakal yuk ❤️");
+            let waUrl = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) 
+                       ? `https://api.whatsapp.com/send?phone=${nomorWa}&text=${pesan}` 
+                       : `https://web.whatsapp.com/send?phone=${nomorWa}&text=${pesan}`;
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
